@@ -41,6 +41,35 @@ Since we are using `fontspec` and customized font, we will need to compile with 
 here we prefer `lualatex`. To use `lualatex` in the first line of `.tex` file we add `% !TEX program = lualatex` [magic comment](https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile#magic-comments),
 and in the VSCode settings, we need to specify [`"latex-workshop.latex.build.forceRecipeUsage": false`](https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile#latex-workshoplatexbuildforcerecipeusage).
 
+### Command line
+You can also compile without an IDE by calling `lualatex` directly. Run it from the
+folder that contains your `.tex` file, `beamerthemeihme.sty` and the `_static` folder:
+
+```bash
+lualatex example.tex
+lualatex example.tex
+```
+
+The second run is needed to pick up the PDF bookmarks and any cross-references;
+the result is `example.pdf` in the same folder.
+
+If you use the references slide, run `biber` in between:
+
+```bash
+lualatex example.tex
+biber example
+lualatex example.tex
+lualatex example.tex
+```
+
+If `lualatex` complains that the Archivo font cannot be found, check that it is visible
+to LuaTeX, and refresh the font database after installing it:
+
+```bash
+luaotfload-tool --find="Archivo"
+luaotfload-tool --update
+```
+
 ### Install Fonts on a Mac
 To install a font on a mac, please download the font files (usually in `.ttf` or `.otf`) and drag them in **Font Book**.
 For more details please check [here](https://support.apple.com/guide/font-book/install-and-validate-fonts-fntbk1000/mac#:~:text=In%20the%20Font%20Book%20app,to%20the%20Font%20Book%20window.).
