@@ -77,5 +77,5 @@ For more details please check [here](https://support.apple.com/guide/font-book/i
 ### Bibliography
 To add a references slide, uncomment the `biblatex` lines in [example.tex](example.tex)
 and point `\addbibresource` to your `.bib` file. The example uses the `biber` backend,
-so the build needs to run `lualatex`, then `biber`, then `lualatex` again
-(`latexmk -lualatex` does this automatically).
+so the build needs to run `biber` between the `lualatex` runs (see [Command line](#command-line));
+`latexmk -lualatex` does this automatically.
