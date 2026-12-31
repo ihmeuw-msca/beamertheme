@@ -1,12 +1,10 @@
 % !TEX program = lualatex
 \documentclass[aspectratio=169]{beamer}
 \usepackage{beamerthemeihme}
-\usepackage{tabularray}
 
 % If 'References' slide is desired
 % \usepackage[backend=biber, style=numeric]{biblatex}
 % \addbibresource{path/to/your/bibliography.bib}
-% \bibliography{path/to/your/bibliography.bib} 
 
 \title{This is a title}
 \subtitle{This is a subtitle}
@@ -27,7 +25,7 @@ Normal text, \textbf{bold text}, \textit{italic text}, \underline{underlined tex
     \begin{itemize}
         \item This is second level of a item list
         \begin{itemize}
-            \item This is thrid level of a item list
+            \item This is third level of a item list
         \end{itemize}
     \end{itemize}
 \end{itemize}
@@ -37,7 +35,7 @@ Normal text, \textbf{bold text}, \textit{italic text}, \underline{underlined tex
     \begin{enumerate}
         \item This is second level of a enumerate list
         \begin{enumerate}
-            \item This is thrid level of a enumerate list
+            \item This is third level of a enumerate list
         \end{enumerate}
     \end{enumerate}
 \end{enumerate}
@@ -70,7 +68,16 @@ This is example of mathematical formula
     \end{minipage}
 \end{frame}
 
-% If 'Reference' slide is wanted
+\begin{frame}{This is an example with blocks}
+    \begin{block}{This is a block title}
+        This is the block body, with \alert{alerted text} and a
+        \href{https://www.healthdata.org}{link}.
+    \end{block}
+    \vfill
+    Inline code is set in a monospaced font: \texttt{\textbackslash usepackage\{beamerthemeihme\}}
+\end{frame}
+
+% If 'References' slide is desired
 % \begin{frame}
 % \frametitle{References}
 % \printbibliography
